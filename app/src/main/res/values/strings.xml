@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NasExplorer Fold</string>
+    <string name="proxy_channel_name">Streaming NAS local</string>
+    <string name="proxy_channel_desc">Maintient le proxy HTTP local actif pendant la lecture dans VLC, Nova ou AIMP.</string>
+</resources>

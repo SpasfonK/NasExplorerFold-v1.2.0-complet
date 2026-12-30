@@ -1,0 +1,8 @@
+-dontwarn jcifs.**
+-dontwarn com.hierynomus.**
+-dontwarn net.engio.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.slf4j.**
+-dontwarn com.nasexplorer.mobile.**
+-keep class jcifs.** { *; }
+-keep class com.hierynomus.** { *; }
