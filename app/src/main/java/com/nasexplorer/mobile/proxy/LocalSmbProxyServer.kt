@@ -277,7 +277,7 @@ object LocalSmbProxyServer {
                 startOffset = start,
                 length = contentLength,
                 isAborted = { aborted.get() || !running.get() },
-                onChunk = ::enqueue
+                onChunk = { chunk -> enqueue(chunk) }
             )
             if (handled) return
         }

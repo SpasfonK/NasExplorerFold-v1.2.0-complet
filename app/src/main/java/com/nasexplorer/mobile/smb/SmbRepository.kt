@@ -397,11 +397,12 @@ object SmbRepository {
                 val resolver = context.contentResolver
                 val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                     ?: error("Impossible de créer le fichier dans Téléchargements")
-                outputStream = resolver.openOutputStream(uri)
+                val out = resolver.openOutputStream(uri)
                     ?: error("Flux de sortie indisponible")
+                outputStream = out
 
                 val handled = if (!SmbjTurboEngine.isSmb1Only(server.host)) {
-                    SmbjTurboEngine.downloadStream(server, entry.smbUrl, outputStream, total) { copied, pct ->
+                    SmbjTurboEngine.downloadStream(server, entry.smbUrl, out, total) { copied, pct ->
                         val elapsedSec = ((SystemClock.elapsedRealtime() - startMs).coerceAtLeast(100L)) / 1000.0
                         onProgress(pct, (copied / (1024.0 * 1024.0)) / elapsedSec, "SMB2/3")
                     }
@@ -409,11 +410,11 @@ object SmbRepository {
 
                 if (!handled) {
                     openSmbFile(server, entry.smbUrl).inputStream.use { input ->
-                        copyWithProgress(input, outputStream, total, startMs, "SMBv1", onProgress)
+                        copyWithProgress(input, out, total, startMs, "SMBv1", onProgress)
                     }
                 }
-                outputStream.flush()
-                outputStream.close()
+                out.flush()
+                out.close()
                 outputStream = null
 
                 val doneValues = ContentValues().apply {

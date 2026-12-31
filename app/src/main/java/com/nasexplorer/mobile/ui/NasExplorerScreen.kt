@@ -1320,7 +1320,7 @@ private fun SettingsSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Text("Réglages NasExplorer Fold v1.2.0", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("Réglages NasExplorer Fold v1.2.1", fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
             item {
                 Text("LECTEUR VIDÉO PAR DÉFAUT", fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = NasColors.Accent)

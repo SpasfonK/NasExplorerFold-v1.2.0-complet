@@ -12,8 +12,8 @@ android {
         applicationId = "com.nasexplorer.mobile"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.2.1"
     }
 
     signingConfigs {

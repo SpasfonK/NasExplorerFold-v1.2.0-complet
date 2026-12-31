@@ -38,8 +38,8 @@ object SmbjTurboEngine {
         .withBufferSize(CHUNK_SIZE)
         .withReadBufferSize(CHUNK_SIZE)
         .withWriteBufferSize(CHUNK_SIZE)
-        .withTimeout(60, TimeUnit.SECONDS)
-        .withSoTimeout(0, TimeUnit.SECONDS) // Jamais de déconnexion sur pause vidéo
+        .withTimeout(60L, TimeUnit.SECONDS)
+        .withSoTimeout(0L, TimeUnit.SECONDS) // Jamais de déconnexion sur pause vidéo
         .build()
 
     private val client = SMBClient(config)
@@ -350,9 +350,9 @@ object SmbjTurboEngine {
                         aborted = true
                         break
                     }
-                    val w = remoteFile.write(buf, fileOffset, writtenInChunk, read - writtenInChunk)
-                    if (w <= 0) error("Écriture SMB2 interrompue")
-                    writtenInChunk += w
+                    val w: Long = remoteFile.write(buf, fileOffset, writtenInChunk, read - writtenInChunk)
+                    if (w <= 0L) error("Écriture SMB2 interrompue")
+                    writtenInChunk += w.toInt()
                     fileOffset += w
                 }
                 if (aborted) break
